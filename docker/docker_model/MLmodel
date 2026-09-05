@@ -1,0 +1,23 @@
+artifact_path: "file:c:/Users/USER/Desktop/\uD3EC\uD2B8\uD3F4\uB9AC\uC624/modeling/seoul_apt_house_price/mlruns/4/models/m-6074aa2228fa49b18db0f5f4b4be94dd/artifacts"
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.13
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: pickle
+    sklearn_version: 1.9.0
+    skops_trusted_types: null
+mlflow_version: 3.14.0
+model_id: m-6074aa2228fa49b18db0f5f4b4be94dd
+model_size_bytes: 4871450
+model_uuid: m-6074aa2228fa49b18db0f5f4b4be94dd
+prompts: null
+run_id: 88cefdd327924fbf98c402df0f6d9b38
+utc_time_created: '2026-08-23 05:09:02.267881'

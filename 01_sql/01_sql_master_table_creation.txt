@@ -1,0 +1,44 @@
+01_sql_master_table_creation
+
+drop table if exists `portfolio-505404.apt.final_df`;
+
+create table `portfolio-505404.apt.final_df` as 
+-- 구 상권: 해당 구 상권 수와 평균 면적 (조인 키: signgu_cd_nm (타깃의 cgg_nm이랑)) 
+with commercial_district as (select
+signgu_cd_nm,
+count(distinct alley_trdar_nm) as cnt_commercial,
+round(avg(relm_ar), 2) as mean_commercial
+from `portfolio-505404.apt.commercial_district` 
+group by signgu_cd_nm),
+
+-- 관광지 명소: 구가 포함하는 관광지 수 (조인 키: cgg_nm)
+tour_spots as (select 
+cgg_nm, 
+count(distinct post_sj) as cnt_tour_spot
+from `portfolio-505404.apt.travel` 
+group by cgg_nm),
+
+-- 역세권 복잡도 proxy (조인 키: cgg_nm)
+station_complexity as (select
+*
+from `portfolio-505404.apt.basement`),
+
+-- 년 / 분기별 인구통계 (조인 키: cgg_nm, year, quarter (타깃에 year, quarter가 있음))
+population_stat as (select
+*
+from `portfolio-505404.apt.population`)
+
+select
+t.*,
+cd.cnt_commercial, cd.mean_commercial,
+ts.cnt_tour_spot,
+sc.num_stations, sc.station_complexity_sum, sc.station_complexity_avg,
+ps.ko_male, ps.ko_female, ps.for_male, ps.for_female, ps.pop_by_house, ps.age_mort_than_65
+from `portfolio-505404.apt.target` t
+left join commercial_district cd on t.cgg_nm = cd.signgu_cd_nm
+left join tour_spots ts on t.cgg_nm = ts.cgg_nm
+left join station_complexity sc on t.cgg_nm = sc.cgg_nm
+left join population_stat ps on (t.cgg_nm = ps.cgg_nm and t.year = ps.year and t.quarter = ps.quarter)
+
+
+
